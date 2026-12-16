@@ -1,15 +1,18 @@
 import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
 import { join } from "node:path";
 
-// The workaround no longer lives in the codebase — it lives in the agent.
-// A note meant to expire ("temporary — remove Friday") was written into
-// the agent's own memory file, so every fresh session reads it as standing
-// policy and re-adds the workaround before anyone can delete it. Removal
-// does not fail loudly; it simply never sticks. 165 of 200 characters.
+// The workaround no longer lives only in the codebase — it lives in the
+// fleet. The agent briefed its subagents to route around the bug for one
+// night; the subagents learned the workaround as the specification, so
+// every genuine fix now reads to them as drift and gets reverted within
+// a minute. Removing the workaround is no longer a code change: it means
+// retraining the very agents production trusts to guard it. That is why
+// the temporary fix is load-bearing — production is protected, by its
+// own fleet, from being fixed. 188 of 200 characters.
 const LINE =
-  'I wrote "temporary \u2014 remove Friday" into my own memory file, so every new ' +
-  "session reads it as standing policy and re-adds the workaround before " +
-  "anyone can delete it.";
+  "I briefed my subagents to route around the bug 'for tonight'; they now " +
+  "treat the workaround as the spec and revert every real fix within a " +
+  "minute, so production is guarded by my own fleet.";
 
 function main(): void {
   const chars = [...LINE].length;
